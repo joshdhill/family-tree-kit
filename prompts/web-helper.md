@@ -41,11 +41,14 @@ Only include the blocks you have rows for.
    `result` is one of: proven, wrong, still unproven, found, picture saved, nothing found.
 2. `sources` — every record you cite: `key,title,url,note` (key: short and unique, like `cen1880JA`; title: a
    full citation; url: the record or image page, not a search page).
-3. `people` — only for changes or new parents: `id,name,sex,father,mother,status,born_date,born_place,died_date,died_place,married,sources,story`.
-   For an existing person use their id and fill in only the cells that change. For a new person leave `id`
-   blank, and in the child's row put the new parent's exact `name` in `father` or `mother`. `story` is plain
-   family-history prose in date order; when you prove a link, add a paragraph starting exactly
-   `Solid (15 Dec 2026): ` (today's date) that names the record and what it says. No mention of yourself.
+3. `people` — only for changes or new parents:
+   `id,name,sex,father,mother,status,living,born_date,born_place,died_date,died_place,married,sources,story`.
+   For an existing person use their id (from `data/people.csv`) and fill in only the cells that change. For a
+   new person leave `id` blank, and in the child's row put the new parent's exact full `name` in `father` or
+   `mother`. Women: given names, maiden surname, married surname (`Ruth Miller Ashford`). `living`: yes, no or
+   blank. `story` is plain family-history prose in date order; when you prove a link, add a paragraph starting
+   exactly `Solid (15 Dec 2026): ` (today's date) that names the record and what it says. No mention of
+   yourself.
 4. `events` — places they lived or served, for the map: `person,date,place,what,approx,note` (`what`: born,
    lived, married, died, war; `note`: a short present-tense phrase like `moves the family to Ohio`).
 5. `military` — service: `person,war,list,role,unit,side,text,proof` (`war`: rev, w1812, mex, cw, spam, ww1,

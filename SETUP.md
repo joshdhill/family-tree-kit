@@ -6,9 +6,10 @@ answer questions about their family. Don't hand them steps you can do.
 
 Before you start, ask the owner (in one message):
 1. The password the family will use to open the site (anything memorable; they'll share it with relatives).
-2. Their full name, the year they were born, and where they live (state or country).
-3. Their parents' and grandparents' full names (women's maiden names), birth and death years and places, as far
-   as they know them.
+2. Their full name.
+3. Their parents' and grandparents' full names (women's maiden names too), and whatever they know of birth
+   and death dates and places. Partial is fine: write what's known, leave the rest blank, and for anyone who
+   has died say so even without a date.
 4. Whether they already have a tree anywhere: FamilySearch, Ancestry (a GEDCOM export), a family Bible or a
    relative's write-up.
 
@@ -45,38 +46,53 @@ Then follow **path A** if you can run commands in a terminal, or **path B** if y
 
 ## Path B: an agent in a web browser (Muse, Claude in Chrome, ChatGPT agent ...)
 
-Make sure you're signed in to github.com as the owner (ask them to sign you in if not). GitHub may ask the
-owner to confirm their password or a two-factor code when you create the token in step 3; tell them that's
-expected. Everything else is clicks.
+The owner signs you in to github.com first (signed out, GitHub hides the "Use this template" button). After
+that everything is clicks and typing; you never need to copy a secret out of GitHub. You type only two things:
+the password, and one line of text that you read from a file (step 5).
 
 1. **Their tree repo.** Open https://github.com/joshdhill/family-tree-kit → green **Use this template** →
-   **Create a new repository**. Owner: the owner's account. Name: `family-tree`. Choose **Private**.
-   Click **Create repository**.
-2. **The site repo.** Top-right **+** → **New repository**. Name: `family-site`. Choose **Public**. Tick
-   **Add a README file**. Click **Create repository**. Then in `family-site`: **Settings** → **Pages** →
-   Source **Deploy from a branch** → Branch **main**, folder **/ (root)** → **Save**.
-3. **A token that lets the tree publish to the site.** Open https://github.com/settings/personal-access-tokens/new.
-   Token name `family site publisher`. Expiration: the longest offered (or "No expiration" if offered).
-   Repository access: **Only select repositories** → `family-site`. Permissions → Repository permissions →
-   **Contents: Read and write**. Click **Generate token** and copy it (it's shown once).
-4. **Secrets.** In `family-tree`: **Settings** → **Secrets and variables** → **Actions** →
-   **New repository secret**: name `SITE_TOKEN`, value the token. Again: name `SITE_PASSWORD`, value the
-   password. If you named the site repo something other than `family-site`, open the **Variables** tab →
-   **New repository variable**: `SITE_REPO` = `owner/site-repo-name`.
-5. **Start the tree.** Write the owner, then their parents and grandparents, as CSV rows in the people format
-   (DATA.md, or `prompts/web-helper.md` for the short version). **The owner's own row comes first**: the first
-   person becomes the center of the tree. Living people get only id, name, sex, father, mother and status;
-   the owner's parents and grandparents they knew are `Confirmed` with source `family`. In `family-tree` open
-   the `inbox` folder → **Add file** → **Create new file** → name it `people.csv` → paste the rows (header
-   first) → **Commit changes**. Do the same for `sources.csv` (at least the row
-   `family,Family knowledge,,`).
-6. **Check it published.** Open the **Actions** tab of `family-tree`. Within two or three minutes the newest
-   run should have a green check. Then open `https://OWNER.github.io/family-site/` (the owner's GitHub name in
-   lower case) and sign in with the password.
-7. **Tell the owner** the address and start researching: `prompts/web-helper.md` describes what to look for
-   and the exact CSV formats; upload what you find to `inbox/` the same way (one file per type: `people.csv`,
-   `sources.csv`, `events.csv`, `military.csv`, `pictures.csv` with the images, `findings.csv`, `news.csv`).
-   Each upload publishes itself.
+   **Create a new repository**. Owner: the owner's account. Name: `family-tree`. **Private**.
+   **Create repository**.
+2. **The site repo.** Top-right **+** → **New repository**. Name: `family-site`. **Public**. Tick
+   **Add a README file**. **Create repository**. Then in `family-site`: **Settings** → **Pages** → Source
+   **Deploy from a branch** → Branch **main**, folder **/ (root)** → **Save**.
+3. **The password.** In `family-tree`: **Settings** → **Secrets and variables** → **Actions** →
+   **New repository secret**: name `SITE_PASSWORD`, value the password → **Add secret**. If you named the site
+   repo anything other than `family-site`, open the **Variables** tab → **New repository variable**:
+   `SITE_REPO` = `owner/site-repo-name`.
+4. **Make the publish key.** In `family-tree`: **Actions** tab → **Publish the family tree** (left) →
+   **Run workflow** → **Run workflow**. Wait for the green check (about a minute; reload the page). The run
+   creates a file `PUBLISH-KEY.txt` in the repo.
+5. **Connect the two repos.** Open `PUBLISH-KEY.txt` in `family-tree` and click **Raw**, so the page shows only
+   the key: one line starting `ssh-ed25519`. Read it from the page text (not from a screenshot) so every
+   character is exact. Then in `family-site`: **Settings** → **Deploy keys** → **Add deploy key**. Title
+   `family tree publisher`; Key: type the whole line; tick **Allow write access** → **Add key**. (This key is
+   public and safe to show; it never expires.)
+6. **Start the tree.** In `family-tree` open the `inbox` folder → **Add file** → **Create new file** → name it
+   `people.csv` → type the rows below → **Commit changes**. Use this header and one row per person, **the
+   owner first** (the first person becomes the center of the tree and the site is titled after their
+   surname):
+   ```
+   id,name,sex,father,mother,status,living,born_date,born_place,died_date,died_place,sources
+   ,Sam Ashford,m,David Ashford,Karen Bell Ashford,Confirmed,yes,,,,,family
+   ,David Ashford,m,Robert Lee Ashford,Ruth Miller Ashford,Confirmed,yes,1960,"Dayton, Ohio",,,family
+   ,Robert Lee Ashford,m,,,Confirmed,no,3 Mar 1931,"Dayton, Montgomery Co., Ohio",2009,"Dayton, Montgomery Co., Ohio",family
+   ```
+   - Leave `id` blank. In `father` and `mother` write the parent's full name exactly as in their own row.
+   - Women: given names, maiden surname, married surname (`Ruth Miller Ashford`).
+   - Write everything the owner told you, for everyone. The site hides living people's dates and places
+     itself. `living`: `yes`, `no` (died, even if the date is unknown) or blank if unsure.
+   - `status`: `Confirmed` for the owner's parents and grandparents they knew; `Lead` for anyone older.
+     `sources`: `family` (already in `data/sources.csv`).
+   - Dates like `14 Feb 1850`, `1850` or `about 1850`. Places smallest to largest: `Goodrich, Polk Co., Texas`.
+     Put quotes around any cell with a comma.
+7. **Check it published.** **Actions** tab: the newest run should get a green check in two or three minutes.
+   (A red run from before step 5 is expected; ignore it.) Open `https://OWNER.github.io/family-site/` (the
+   owner's GitHub name in lower case), sign in with the password, and tap a few people.
+8. **Tell the owner** the address and start researching with `prompts/web-helper.md`. Put what you find in
+   `inbox/` the same way, one file per type (`people.csv`, `sources.csv`, `events.csv`, `military.csv`,
+   `pictures.csv`, `findings.csv`, `news.csv`). Images: **Add file** → **Upload files**. Each commit publishes
+   itself. To rename the site, edit `data/site.json` (pencil icon) and set `"title"`.
 
 ## Afterwards
 
@@ -88,10 +104,12 @@ expected. Everything else is clicks.
 
 Open the failed run in the **Actions** tab; the last lines say what's wrong.
 
-- **"No way to publish" / "SITE_PASSWORD secret is not set"**: a secret is missing; redo path A step 3 or path B
-  step 4.
-- **"Could not open the site repo"**: the site repo was renamed or deleted, or the token expired (path B only;
-  tokens last up to a year). Make a new token (path B step 3) and update `SITE_TOKEN`, or, with a terminal,
-  run `bash tools/setup.sh --password "..."` once to switch to a deploy key that never expires.
-- **An ERROR from the data check**: fix the data file it names (AGENTS.md, section 15) and push again.
+- **"No way to publish yet"**: the `SITE_PASSWORD` secret is missing (path B step 3), or the action hasn't run
+  since it was added (step 4).
+- **"Could not write to the site repo"**: the deploy key isn't on the site repo yet, isn't exact, or lacks
+  write access (path B step 5); or the site repo was renamed (set the `SITE_REPO` variable). With a terminal,
+  `bash tools/setup.sh --password "..."` fixes all of these at once.
+- **The password was changed**: delete `PUBLISH-KEY.txt` and the `.publish` folder in `family-tree` and the
+  old deploy key in `family-site`, run the action again (step 4), and add the new key (step 5).
+- **An ERROR from the data check**: fix the data file it names (AGENTS.md, section 15) and commit again.
 - **The site shows an old version**: GitHub Pages can take a few minutes; reload without the cache.

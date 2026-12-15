@@ -1,21 +1,21 @@
 #!/bin/bash
 # Copy the built site (site_out/) into the public site repo and push it. The GitHub Action runs this.
-# Needs SITE_DEPLOY_KEY (made by tools/setup.sh) or SITE_TOKEN, and SITE_REPO (owner/name).
+# Uses SITE_DEPLOY_KEY, or the key in .publish/key.enc (tools/publish_key.py), or SITE_TOKEN; and SITE_REPO.
 set -euo pipefail
 if [ ! -f site_out/index.html ]; then echo "Nothing built, nothing to publish."; exit 0; fi
 dir=$(mktemp -d)
-if [ -n "${SITE_DEPLOY_KEY:-}" ]; then          # set up by tools/setup.sh: a deploy key that never expires
-  key=$(mktemp); printf '%s\n' "$SITE_DEPLOY_KEY" > "$key"; chmod 600 "$key"
+usekey(){ key=$(mktemp); printf '%s\n' "$1" > "$key"; chmod 600 "$key"
   export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-  url="git@github.com:${SITE_REPO}.git"
-elif [ -n "${SITE_TOKEN:-}" ]; then            # set up by hand (README): a fine-grained token
-  url="https://x-access-token:${SITE_TOKEN}@github.com/${SITE_REPO}.git"
+  url="git@github.com:${SITE_REPO}.git"; }
+if [ -n "${SITE_DEPLOY_KEY:-}" ]; then usekey "$SITE_DEPLOY_KEY"          # made by tools/setup.sh
+elif [ -f .publish/key.enc ] && pk=$(python3 tools/publish_key.py private 2>/dev/null); then usekey "$pk"   # made by the action itself
+elif [ -n "${SITE_TOKEN:-}" ]; then url="https://x-access-token:${SITE_TOKEN}@github.com/${SITE_REPO}.git"   # a token, set by hand
 else
-  echo "::error::No way to publish: neither the SITE_DEPLOY_KEY nor the SITE_TOKEN secret is set. See SETUP.md."; exit 1
+  echo "::error::No way to publish yet: set the SITE_PASSWORD secret and run this action once to make PUBLISH-KEY.txt (SETUP.md)."; exit 1
 fi
 url="${SITE_GIT_URL:-$url}"   # SITE_GIT_URL only for testing
 if ! git clone --depth 1 "$url" "$dir" 2>/dev/null; then
-  echo "::error::Could not open the site repo ${SITE_REPO}. Check that it exists and that the deploy key or token can still write to it (SETUP.md, 'When publishing fails')."; exit 1; fi
+  echo "::error::Could not write to the site repo ${SITE_REPO}. If this is the first publish: add the line in PUBLISH-KEY.txt to ${SITE_REPO} as a deploy key with write access, then run this action again (SETUP.md). Otherwise see SETUP.md, 'When publishing fails'."; exit 1; fi
 # replace the old site, keeping the repo's own README and custom domain
 find "$dir" -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md ! -name CNAME -exec rm -rf {} +
 cp -r site_out/. "$dir"/

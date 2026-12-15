@@ -5,7 +5,7 @@ program or text editor; save as CSV, UTF-8). The first row is the header; keep t
 below. Columns can be in any order, and empty cells are fine. `examples/sample/` has a small finished tree to
 copy from.
 
-Lists inside one cell are separated by semicolons: `cen1880; will1871`. A story's paragraphs are separated by a
+Any subset of a file's columns is fine, in any order, as long as the header names match. Lists inside one cell are separated by semicolons: `cen1880; will1871`. A story's paragraphs are separated by a
 blank line inside the cell, or by ` || ` if your tool can't write line breaks.
 
 ---
@@ -45,11 +45,11 @@ aunts, uncles and cousins go in `relatives.csv`.
 
 | column | meaning | example |
 |---|---|---|
-| `id` | a short unique name for this person, letters and digits, never changed once set. Others refer to them by it | `jamesAshford1866` |
-| `name` | full name; women by their maiden name followed by married name if you like | `Sarah Webb Ashford` |
+| `id` | a short unique name, never changed once set: first name + surname + birth year in camelCase (`jamesAshford1866`; no year known: `jamesAshford`). In a file uploaded to `inbox/` you may leave it blank and put parents' full names in `father`/`mother` instead; ids are made for you | `jamesAshford1866` |
+| `name` | full name. Women: given names, maiden surname, then married surname (`Ruth Miller Ashford`). Maiden name unknown: given names and married surname, and say so in `still_to_find` | `Sarah Webb Ashford` |
 | `short` | optional shorter name for the tree and map | `Sarah Ashford` |
 | `sex` | `m` or `f` | `m` |
-| `father`, `mother` | the parent's `id` (blank if unknown) | `johnAshford1838` |
+| `father`, `mother` | the parent's `id` (or, in an inbox upload, their exact full name as written in their own row); blank if unknown | `johnAshford1838` |
 | `status` | how well the link **from this person to their child** is proven: `Confirmed`, `Solid`, `Not yet proven` or `Lead` (AGENTS.md, section 4). The root is always Confirmed | `Solid` |
 | `born_date`, `died_date` | as precise as known: `14 Feb 1850`, `Feb 1850`, `1850`, `about 1850`, `before 1790`, `after 1860` | `about 1838` |
 | `born_place`, `died_place` | smallest to largest, comma-separated, no "USA" | `Xenia, Greene Co., Ohio` |
