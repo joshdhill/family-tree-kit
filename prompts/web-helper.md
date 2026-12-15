@@ -20,14 +20,16 @@ If the list is empty or missing, ask the owner what to look for.
 
 ## How a session runs
 
-1. Take the top open tasks: **4** the first time, more once the owner has seen how you work.
-2. Research each one (below). For every task, note the person, what you found, the rating you propose and the
+1. Take the top open tasks: **4** the first time, then 4 to 6 (8 at most: bigger batches cut corners).
+2. Research each one (below). Before rating anything Solid or Confirmed, open the image of each record that
+   has one and read it; don't rate from an index alone when an image exists. Take new parents' dates from
+   records, not online trees, wherever a record exists. For every task, note the person, what you found, the rating you propose and the
    record links. When a record that proves something has an image, save the picture in the same task
    (below); don't leave it for a later "picture" task.
 3. **Before the first upload of a session, unless the owner told you to go ahead without asking:** show the
    owner that list as a short table and ask "Shall I add these to the site?" Apply what they approve.
 4. Upload (below), wait for the green check, and tell the owner in two lines what's new on the site.
-5. Offer the next batch ("Shall I do the next 8?"). Always stop and ask before cutting a link or changing a
+5. Offer the next batch ("Shall I do the next 6?"). Always stop and ask before cutting a link or changing a
    Confirmed person.
 
 ## Where to look
@@ -43,7 +45,8 @@ records; the **Research Wiki** says what records exist for a place. The FamilySe
 other people's work: a lead, never proof.
 
 **FamilySearch search tips.** The spouse, parents and "other person" fields are behind **More options**
-(or "Add" buttons); fill them. The result count is meaningless (hundreds of thousands is normal): the fields
+(or "Add" buttons). A spouse's name helps most; the father and mother fields often make results worse, so
+try with and without them. The result count is meaningless (hundreds of thousands is normal): the fields
 rank results rather than filter them, and the right hit is usually near the top, so read the top 10 carefully.
 Untick nothing; use the "Exact" boxes only when a broad search drowns you. Use what's known: when a person has no
 dates or places yet, search with their spouse's or child's name and a range of years from the generation.
@@ -77,6 +80,9 @@ Era), people changed middle names, and Janis may be Janice. A record still count
 (dates, places, parents' or spouse's names, the household). Write the name in the card as the family used it,
 and mention the variant in the story ("indexed as Thomas James Hill"). It only counts against a link if a
 fact contradicts it (a different father named, impossible dates).
+
+**Death records need an identity tie too.** A death index entry with the right name and years may be someone
+else. Tie it to the family (spouse, child, informant, address, burial with relatives) before using it.
 
 **Family knowledge vs records.** The owner's parents and grandparents start as Confirmed from family knowledge.
 Add records that back them up; if a record contradicts what the family said, don't change it: tell the owner.
@@ -139,8 +145,9 @@ quotes around any cell containing a comma.
 
    Solid (15 Dec 2026): Robert Lee Ashford's 1931 birth certificate names his father as Walter Ashford ..."
    ```
-   - An existing person: their `id` from `data/people.csv`; fill in only the cells that change (a filled
-     `sources` cell replaces the old list, so include the old keys).
+   - An existing person: their `id` from `data/people.csv`; fill in only the cells that change. A filled
+     `sources` cell replaces the old list: include the old keys you keep, and leave out any that turned out to
+     be about someone else (say so in `findings.csv`, and correct any fact that came from it).
    - A new person: `id` blank. Link them from the child's row by writing their exact `name` in the child's
      `father` or `mother`.
    - `name`: full name with suffix, no nickname, no quotation marks; women: given names, maiden surname,

@@ -55,7 +55,7 @@ python3 tools/check.py          # the tree is healthy? (shows the Solid count to
 python3 tools/tasks.py          # the ranked to-do list; the top open task is the most useful one
 ```
 
-1. **Pick tasks.** Work in batches (SETUP.md section 4: the first batch of 4 is shown to the owner for approval before it goes on the site; later batches of 8 to 12 if the owner agrees). Take the highest-ranked open task in `research/tasks.csv` that your tools can actually do
+1. **Pick tasks.** Work in batches (SETUP.md section 4: the first batch of 4 is shown to the owner for approval before it goes on the site; later batches of 4 to 6, 8 at most, if the owner agrees). Take the highest-ranked open task in `research/tasks.csv` that your tools can actually do
    (for example, skip FamilySearch tasks if you can't reach FamilySearch). Work tasks in rank order unless the
    owner gave you a focus. If other agents work on the same tree at the same time, claim the task first:
    `python3 tools/tasks.py --claim prove:jamesA --by "YourName"`, commit and push that one change. A claim
@@ -156,6 +156,11 @@ can lift many ancestors above it at once.
 - **Second wives**: the woman in the household may not be the child's mother. Check marriage dates against the
   child's birth.
 - **Names spelled many ways** (Meyer, Myer, Mayer; Catherine, Kate, Katy). Search the variants.
+- **Death records need the same identity tie as birth records.** A death index entry with the right name and
+  years can be someone else (a 1976 death notice for another Willie Smith). Tie it by spouse, child, informant,
+  residence or burial with the family before using it.
+- **A wrong source comes off.** When a source turns out to be about someone else, remove its key from the
+  person's `sources`, fix any fact taken from it, and log it in `research/findings.csv`.
 - **Women's maiden names**: a married woman's parents usually come from her marriage record, her death
   certificate, her father's will or probate, or her children's records.
 

@@ -125,8 +125,8 @@ or in the repo with a terminal). The title is "The SURNAME family" from the owne
    browser agents: `prompts/web-helper.md`). Before writing anything to the tree, show the owner a short table:
    person, what you found, the proposed rating, and the record links. Apply what they approve, publish, and
    tell them what changed on the site.
-4. **Then offer bigger batches**: "Shall I do the next 8 (or 12) the same way?" If the owner says to go ahead
-   without checking each time, work in batches of 8 to 12, and after each one send a two-line summary (what's
+4. **Then offer bigger batches**: "Shall I do the next 6 the same way?" If the owner says to go ahead
+   without checking each time, work in batches of 4 to 6 (8 at most: bigger batches cut corners), and after each one send a two-line summary (what's
    new on the site, what's next). Stop and ask whenever something would cut a link or change a Confirmed
    person.
 
