@@ -122,6 +122,21 @@ expected until step 7. A run's status can lag; reload the page.
   session" in the `family-tree` repo. In a browser: give it `prompts/web-helper.md`.
 - The site rebuilds itself on every change to `family-tree`. No one needs to touch `family-site`.
 
+## Changing the password
+
+The owner may ask for a new password, or you may see a warning on a publish run that the password is a
+placeholder or too easy to guess (tell the owner and ask for a real one; never invent one yourself).
+
+1. In `family-tree`: **Settings** → **Secrets and variables** → **Actions** → `SITE_PASSWORD` → pencil
+   (Update) → the new password → **Update secret**. (With a terminal: `gh secret set SITE_PASSWORD`.)
+2. **Actions** → **Publish the family tree** → **Run workflow**. Because the password changed, this run makes a
+   new publish key and its publish step fails; that's expected.
+3. In `family-site`: **Settings** → **Deploy keys** → delete the old key, then add the new line from
+   `PUBLISH-KEY.txt` exactly as in path B step 5. (With a terminal, path A sets the key up differently and
+   needs no step 3.)
+4. **Run workflow** again; it publishes with the new password. Tell the owner, and remind them that family
+   members who ticked "Remember on this device" will be asked for the new one.
+
 ## When publishing fails
 
 Open the failed run in the **Actions** tab; the last lines say what's wrong.
@@ -131,7 +146,6 @@ Open the failed run in the **Actions** tab; the last lines say what's wrong.
 - **"Could not write to the site repo"**: the deploy key isn't on the site repo yet, isn't exact, or lacks
   write access (path B step 5); or the site repo was renamed (set the `SITE_REPO` variable). With a terminal,
   `bash tools/setup.sh --password "..."` fixes all of these at once.
-- **The password was changed**: delete `PUBLISH-KEY.txt` and the `.publish` folder in `family-tree` and the
-  old deploy key in `family-site`, run the action again (step 4), and add the new key (step 5).
+- **The password was changed**: see "Changing the password" above.
 - **An ERROR from the data check**: fix the data file it names (AGENTS.md, section 15) and commit again.
 - **The site shows an old version**: GitHub Pages can take a few minutes; reload without the cache.

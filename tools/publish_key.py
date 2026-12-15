@@ -8,8 +8,8 @@ The first time the publish action runs with SITE_PASSWORD set, it makes an SSH k
 - PUBLISH-KEY.txt (repo root) holds the PUBLIC half, one line. Add it to the site repo as a deploy key with
   write access (SETUP.md). A public key is safe to show; it only lets the matching private key in.
 - .publish/key.enc holds the PRIVATE half, encrypted with the site password, so it's useless without it.
-It never expires. If the site password changes, delete both files and the old deploy key, and run the action
-again: it makes a new pair.
+It never expires. If the site password changes, the next run makes a new pair by itself; the new line in
+PUBLISH-KEY.txt then replaces the old deploy key on the site repo.
 """
 import base64, os, sys
 
@@ -27,7 +27,11 @@ def kdf(pw, salt):
 
 def make(pw):
     if os.path.exists(ENC) and os.path.exists(PUB):
-        print("publish key: already made (PUBLISH-KEY.txt)"); return
+        try:
+            decrypt(pw); print("publish key: already made (PUBLISH-KEY.txt)"); return
+        except Exception:   # the site password was changed: the old key can't be opened, so make a new one
+            print("::warning::The site password changed, so a new publish key was made. Replace the deploy key on "
+                  "the site repo with the new line in PUBLISH-KEY.txt (SETUP.md, 'Changing the password').")
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     from cryptography.hazmat.primitives import serialization as s
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -42,13 +46,22 @@ def make(pw):
     print("publish key: made. Add the line in PUBLISH-KEY.txt to the site repo as a deploy key with write access (SETUP.md).")
 
 
-def private(pw):
+def decrypt(pw):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     blob = base64.b64decode(open(ENC).read())
-    sys.stdout.write(AESGCM(kdf(pw, blob[:16])).decrypt(blob[16:28], blob[28:], None).decode())
+    return AESGCM(kdf(pw, blob[:16])).decrypt(blob[16:28], blob[28:], None).decode()
 
+
+def private(pw):
+    sys.stdout.write(decrypt(pw))
+
+
+WEAK = {"change-me", "changeme", "password", "password1", "1234", "12345", "123456", "secret", "family", "test", "preview"}
 
 if __name__ == "__main__":
     pw = os.environ.get("SITE_PASSWORD", "").strip().lower()
     if not pw: sys.exit("publish key: SITE_PASSWORD is not set")
+    if sys.argv[1] == "make" and (pw in WEAK or len(pw) < 6):
+        print("::warning::The site password is a placeholder or too easy to guess. Ask the owner for a real one and "
+              "update the SITE_PASSWORD secret before sharing the site (SETUP.md, 'Changing the password').")
     {"make": make, "private": private}[sys.argv[1]](pw)

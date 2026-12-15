@@ -318,6 +318,8 @@ def main():
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
     from cryptography.hazmat.primitives import hashes
+    if not preview and (password in {"change-me", "changeme", "password", "password1", "1234", "12345", "123456", "secret", "family", "test"} or len(password) < 6):
+        print("::warning::The site password is a placeholder or too easy to guess. Ask the owner for a real one (SETUP.md, 'Changing the password').")
     T = D.Tree()
     payload, wars, living = build_payload(T)
     site = T.site
