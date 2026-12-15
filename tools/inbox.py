@@ -141,6 +141,11 @@ def main():
         shutil.move(p, os.path.join(DONE, f"{stamp} {f}"))
         took.append(f); print(f"inbox: {f}: " + "; ".join(log))
     if left: print("inbox: left for an agent to read: " + ", ".join(left))
+    st = D.site()
+    if took and not st.get("root") and D.read("people"):   # the first person uploaded is the center of the tree
+        import json
+        st["root"] = D.read("people")[0]["id"]
+        json.dump(st, open(os.path.join(D.DATA, "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if took:   # new places get map positions straight away
         subprocess.run([sys.executable, os.path.join(D.ROOT, "tools", "check.py"), "--fix"], capture_output=True)
 

@@ -340,7 +340,8 @@ Each person's stops on the map come from their `born_place` and `died_place` and
 
 ## 11. Starting a new tree
 
-If `data/people.csv` is empty, start the tree with the owner. Ask them for:
+If the site itself isn't set up yet (no `family-site` repo, no secrets), do SETUP.md first. If
+`data/people.csv` is empty, start the tree with the owner. Ask them for:
 
 1. Their own name, the year they were born, and the state or country (they are the **root**; living, so no
    more than that).
@@ -407,9 +408,9 @@ The tools need Python 3.10+ with `cryptography` and `pillow` (`pip install crypt
 ## 15. When something goes wrong
 
 - **check.py shows ERRORs**: each line says what and where. Fix them; never push with errors.
-- **The publish action failed** (a red X on the repo's Actions tab): open the run and read the last lines. A
-  missing or expired `SITE_TOKEN` or `SITE_PASSWORD` is something only the owner can fix (README.md, step 3):
-  tell them in one sentence what to do.
+- **The publish action failed** (a red X on the repo's Actions tab): open the run and read the last lines,
+  then follow SETUP.md, "When publishing fails". Fix it yourself where you can (with a terminal and `gh`,
+  `bash tools/setup.sh --password "..."` repairs the site connection); ask the owner only for what needs them.
 - **A push is rejected**: `git pull --rebase`, then push again. If the rebase conflicts in
   `research/tasks.csv`, take either version and rerun `python3 tools/tasks.py`; it's regenerated anyway.
 - **You're unsure whether evidence is enough**: it isn't. Rate it Not yet proven, say what would settle it in

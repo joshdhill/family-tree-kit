@@ -1,5 +1,5 @@
 # Builds the encrypted site and publishes it to your public site repo, every time something is pushed to main.
-# Setup (once): README.md, steps 2 and 3. You never need to edit this file.
+# Setup (once): SETUP.md. You never need to edit this file.
 name: Publish the family tree
 
 on:
@@ -53,11 +53,12 @@ jobs:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
         run: |
           if [ -z "$(sed -n '2p' data/people.csv 2>/dev/null)" ]; then echo "data/people.csv is empty: nothing to publish yet."; exit 0; fi
-          if [ -z "$SITE_PASSWORD" ]; then echo "::error::The SITE_PASSWORD secret is not set. See README.md, step 3."; exit 1; fi
+          if [ -z "$SITE_PASSWORD" ]; then echo "::error::The SITE_PASSWORD secret is not set. See SETUP.md."; exit 1; fi
           python3 tools/build.py
 
       - name: Publish to the site repo
         env:
+          SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
           SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
           SITE_REPO: ${{ vars.SITE_REPO || format('{0}/family-site', github.repository_owner) }}
         run: bash tools/publish.sh

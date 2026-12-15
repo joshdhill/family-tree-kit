@@ -1,14 +1,21 @@
 #!/bin/bash
 # Copy the built site (site_out/) into the public site repo and push it. The GitHub Action runs this.
-# Needs SITE_TOKEN (a token that can write to the site repo) and SITE_REPO (owner/name).
+# Needs SITE_DEPLOY_KEY (made by tools/setup.sh) or SITE_TOKEN, and SITE_REPO (owner/name).
 set -euo pipefail
 if [ ! -f site_out/index.html ]; then echo "Nothing built, nothing to publish."; exit 0; fi
-if [ -z "${SITE_TOKEN:-}" ]; then
-  echo "::error::The SITE_TOKEN secret is not set. See README.md, step 3."; exit 1; fi
 dir=$(mktemp -d)
-url="${SITE_GIT_URL:-https://x-access-token:${SITE_TOKEN}@github.com/${SITE_REPO}.git}"   # SITE_GIT_URL only for testing
+if [ -n "${SITE_DEPLOY_KEY:-}" ]; then          # set up by tools/setup.sh: a deploy key that never expires
+  key=$(mktemp); printf '%s\n' "$SITE_DEPLOY_KEY" > "$key"; chmod 600 "$key"
+  export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+  url="git@github.com:${SITE_REPO}.git"
+elif [ -n "${SITE_TOKEN:-}" ]; then            # set up by hand (README): a fine-grained token
+  url="https://x-access-token:${SITE_TOKEN}@github.com/${SITE_REPO}.git"
+else
+  echo "::error::No way to publish: neither the SITE_DEPLOY_KEY nor the SITE_TOKEN secret is set. See SETUP.md."; exit 1
+fi
+url="${SITE_GIT_URL:-$url}"   # SITE_GIT_URL only for testing
 if ! git clone --depth 1 "$url" "$dir" 2>/dev/null; then
-  echo "::error::Could not open the site repo ${SITE_REPO}. Check that it exists, and that SITE_TOKEN has not expired and can write to it (README.md, step 3)."; exit 1; fi
+  echo "::error::Could not open the site repo ${SITE_REPO}. Check that it exists and that the deploy key or token can still write to it (SETUP.md, 'When publishing fails')."; exit 1; fi
 # replace the old site, keeping the repo's own README and custom domain
 find "$dir" -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md ! -name CNAME -exec rm -rf {} +
 cp -r site_out/. "$dir"/

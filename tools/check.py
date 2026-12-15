@@ -42,7 +42,7 @@ def main():
         print(f"--fix: added {added} new places to places.csv, found map positions for {n}" + (f"; {len(missing)} still need lat/lon by hand" if missing else ""))
     T = D.Tree()
     if not T.people:
-        print("data/people.csv has nobody in it yet. Start with README.md, step 4."); return 0
+        print("data/people.csv has nobody in it yet. Start with SETUP.md (or AGENTS.md, section 11)."); return 0
     if T.root not in T.by: E(f"site.json root '{T.root}' is not an id in people.csv")
 
     # ---- people ----
