@@ -56,12 +56,12 @@ def private(pw):
     sys.stdout.write(decrypt(pw))
 
 
-WEAK = {"change-me", "changeme", "password", "password1", "1234", "12345", "123456", "secret", "family", "test", "preview"}
-
 if __name__ == "__main__":
     pw = os.environ.get("SITE_PASSWORD", "").strip().lower()
     if not pw: sys.exit("publish key: SITE_PASSWORD is not set")
-    if sys.argv[1] == "make" and (pw in WEAK or len(pw) < 6):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from data import weak_password
+    if sys.argv[1] == "make" and weak_password(pw):
         print("::warning::The site password is a placeholder or too easy to guess. Ask the owner for a real one and "
               "update the SITE_PASSWORD secret before sharing the site (SETUP.md, 'Changing the password').")
     {"make": make, "private": private}[sys.argv[1]](pw)

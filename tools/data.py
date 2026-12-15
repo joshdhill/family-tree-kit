@@ -311,3 +311,10 @@ def paragraphs(text):
     t = (text or "").replace("\r\n", "\n")
     parts = re.split(r"\n\s*\n|\s*\|\|\s*", t)
     return [re.sub(r"\s+", " ", x).strip() for x in parts if x.strip()]
+
+
+def weak_password(pw):
+    """True for a placeholder or an easily guessed password (the publish run warns; SETUP.md has the agent ask)."""
+    pw = (pw or "").strip().lower()
+    return len(pw) < 8 or bool(re.fullmatch(r"(change-?me|test|pass(word)?|family|secret|admin|hello|welcome|letmein|qwerty|abc|preview|tree|[a-z]+family)\d*!?", pw)) \
+        or pw.isdigit()

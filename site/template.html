@@ -1095,7 +1095,7 @@ function fillPics(root){
   root.querySelectorAll("img[data-pic]").forEach(im => getPic(im.dataset.pic).then(u => { im.src = u; im.removeAttribute("data-pic"); })
     .catch(() => { const b = im.closest(".splt, .sscard"); if (b) b.hidden = true; }));
 }
-async function tryOpen(pw, remember){
+async function tryOpen(pw, remember, auto){
   $("#openBtn").textContent = "Opening";
   try {
     const data = await decrypt(pw); PW = pw;
@@ -1103,6 +1103,7 @@ async function tryOpen(pw, remember){
     try { start(data); } catch(e2) { console.error(e2); $("#openBtn").textContent = "Open"; $("#err").textContent = "The password is right, but the site hit a problem starting up: " + e2.message; return; }
   } catch(e) {
     $("#openBtn").textContent = "Open";
+    if (auto){ store.del("__STOREKEY__"); return; }   // a remembered password that no longer works (it was changed): just ask
     if (!window.crypto || !crypto.subtle) { $("#err").textContent = "This browser can't unlock the archive. Open it over https in a current browser."; return; }
     $("#err").textContent = "That password didn't open it. Check the spelling and try again.";
     const f = $("#pwField"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
@@ -1111,15 +1112,15 @@ async function tryOpen(pw, remember){
 $("#lockForm").addEventListener("submit", e => { e.preventDefault(); tryOpen($("#pw").value, $("#rememberMe").checked); });
 $("#lockBtn").addEventListener("click", () => { store.del("__STOREKEY__"); location.reload(); });
 const saved = store.get("__STOREKEY__");
-if (saved) tryOpen(saved, true);
-else { let tmp = null; try { tmp = sessionStorage.getItem("__STOREKEY__:pw"); sessionStorage.removeItem("__STOREKEY__:pw"); } catch(e){} if (tmp) tryOpen(tmp, false); }
+if (saved) tryOpen(saved, true, true);
+else { let tmp = null; try { tmp = sessionStorage.getItem("__STOREKEY__:pw"); sessionStorage.removeItem("__STOREKEY__:pw"); } catch(e){} if (tmp) tryOpen(tmp, false, true); }
 
 /* ======================= data ======================= */
 let D, by = {}, kid = {}, gen = {}, RB = {}, LINES, PL, GEO = {}, EVENTS = [], LEGS = [], WARS = [], WARBY = {};
 const MILC = "#B3261E";  // wartime travel and military moments on the map
 let NOTES = {};
 const KIND = {b:"is born in", m:"marries in", mv:"moves to", r:"is living in", w:"goes to war", d:"dies in"};
-const CONF = {high:["Confirmed","A record made at the time names the relationship, such as a birth record, will or death certificate, and a second independent source agrees."],good:["Solid","A reliable record names the relationship, or several independent records agree and nothing contradicts them."],partial:["Not yet proven","Records point to this link, but none proves it yet."],lead:["A lead","A likely candidate from an online tree or a family history, not yet checked against records."]};
+const CONF = {high:["Confirmed","Known firsthand by the family, or a record made at the time names the relationship (a birth record, will or death certificate) and a second independent source agrees."],good:["Solid","A reliable record names the relationship, or several independent records agree and nothing contradicts them."],partial:["Not yet proven","Records point to this link, but none proves it yet."],lead:["A lead","A likely candidate from an online tree or a family history, not yet checked against records."]};
 // how sure each link is (3 Confirmed ... 0 A lead), and how sure the whole line is from you up to them: never surer than its weakest link
 const LV = {high:3, good:2, partial:1, lead:0}, LVN = ["A lead","Not yet proven","Solid","Confirmed"];
 let CH = {}, CHW = {};

@@ -318,13 +318,14 @@ def main():
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
     from cryptography.hazmat.primitives import hashes
-    if not preview and (password in {"change-me", "changeme", "password", "password1", "1234", "12345", "123456", "secret", "family", "test"} or len(password) < 6):
+    if not preview and D.weak_password(password):
         print("::warning::The site password is a placeholder or too easy to guess. Ask the owner for a real one (SETUP.md, 'Changing the password').")
     T = D.Tree()
     payload, wars, living = build_payload(T)
     site = T.site
     title = site.get("title") or f"The {D.surname(T.by[T.root]['name'])} family"
-    storekey = site.get("storage_key") or ("ft_" + D.slug(title))
+    # the browser's "remember me" slot: unique per site, since every site of one GitHub user shares one web address
+    storekey = site.get("storage_key") or ("ft_" + D.slug(os.environ.get("SITE_REPO") or title) + "_" + D.slug(T.root))
     keys, files = pic_keys(password, storekey), {}
     ids = {p["id"] for p in payload["people"]}
     payload["plates"], payload["scenes"] = load_pictures(T, ids, living, keys, files, (site.get("living") or "names").lower())

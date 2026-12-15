@@ -55,6 +55,7 @@ jobs:
       - name: Build the site
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          SITE_REPO: ${{ vars.SITE_REPO || format('{0}/family-site', github.repository_owner) }}
         run: |
           if [ -z "$(sed -n '2p' data/people.csv 2>/dev/null)" ]; then echo "data/people.csv is empty: nothing to publish yet."; exit 0; fi
           if [ -z "$SITE_PASSWORD" ]; then echo "::error::The SITE_PASSWORD secret is not set. See SETUP.md."; exit 1; fi

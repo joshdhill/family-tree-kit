@@ -20,7 +20,46 @@ the rest. A few minutes later you get the site's address. Share it and the passw
 
 After that, whenever you want more research done:
 
-> Read AGENTS.md in my family-tree repo and run a research session.
+> Run a research session on my family tree. (Agents read AGENTS.md in your `family-tree` repo; browser
+> agents read `prompts/web-helper.md` there.)
+
+## Things you can ask for
+
+Your agent can do any of these. Ask in your own words; the examples are only starting points.
+
+**Research**
+- "Run a research session." (It works the ranked to-do list, the most useful jobs first.)
+- "Do the next 10 tasks without checking with me each time."
+- "Find Grandpa Bill's parents." / "Go back another generation on the Smith side."
+- "Prove the link between Mary Jones and her father." / "Is it true we're related to ...?"
+- "Look for military service for everyone who could have served." / "Find his draft card / pension file."
+- "Look for obituaries, wills, land records or court cases for the Bells."
+- "Look for immigration records: when did the Kleins come over, and on what ship?"
+- "Check the cards rated Lead and see which ones records can prove."
+
+**Pictures and stories**
+- "Put a picture of the proving record on every Solid card."
+- "Find old maps, paintings and photos of the places and times they lived."
+- "Write fuller stories from the records for my great-grandparents."
+- "Add this photo of Grandma to her card." (Upload it to the `inbox/` folder first.)
+- "Add what I remember about my grandfather to his card." (Then tell it.)
+- "Add a story to the Facts tab about ..."
+
+**The map and the Military tab**
+- "Add map stops for every place they lived." / "Show his route through the war on the map."
+- "Give Uncle Joe a card with his Navy story; he's my grandfather's brother." (Relatives off the direct line
+  get their own cards, opened from their parents' cards.)
+
+**The site itself**
+- "Change the site's title to ..." / "Change the welcome line." / "Name the side switch 'Dad's side' and 'Mom's side'."
+- "Change the colours of the family lines."
+- "Turn off the war title cards on the map." / "Turn off the war shading."
+- "Show living relatives' birth dates to the family." (Off by default.)
+- "Change the site password."
+- "Import my Ancestry tree." (Export it as a GEDCOM file and put it in `inbox/`.)
+
+**Checking up**
+- "What's new on the site?" / "How many ancestors are proven so far?" / "What would help most next?"
 
 ## What you need to know
 

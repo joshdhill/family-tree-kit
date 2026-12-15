@@ -1,6 +1,6 @@
 # inbox
 
-Drop files here (on github.com: **Add file** → **Upload files** → **Commit changes**). On the next publish they
+Drop files here (on github.com: **Add file** → **Upload files** → **Commit changes**; in a narrow window "Add file" is under **…**). On the next publish they
 are taken in automatically and moved to `inbox/done/`:
 
 - **CSV files** in the formats in `DATA.md` (people, sources, events, military, pictures, relatives, places,

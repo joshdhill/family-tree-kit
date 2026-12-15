@@ -55,7 +55,7 @@ python3 tools/check.py          # the tree is healthy? (shows the Solid count to
 python3 tools/tasks.py          # the ranked to-do list; the top open task is the most useful one
 ```
 
-1. **Pick tasks.** Take the highest-ranked open task in `research/tasks.csv` that your tools can actually do
+1. **Pick tasks.** Work in batches (SETUP.md section 4: the first batch of 4 is shown to the owner for approval before it goes on the site; later batches of 8 to 12 if the owner agrees). Take the highest-ranked open task in `research/tasks.csv` that your tools can actually do
    (for example, skip FamilySearch tasks if you can't reach FamilySearch). Work tasks in rank order unless the
    owner gave you a focus. If other agents work on the same tree at the same time, claim the task first:
    `python3 tools/tasks.py --claim prove:jamesA --by "YourName"`, commit and push that one change. A claim
@@ -340,26 +340,11 @@ Each person's stops on the map come from their `born_place` and `died_place` and
 
 ## 11. Starting a new tree
 
-If the site itself isn't set up yet (no `family-site` repo, no secrets), do SETUP.md first. If
-`data/people.csv` is empty, start the tree with the owner. Ask them for:
-
-1. Their own name, the year they were born, and the state or country (they are the **root**; living, so no
-   more than that).
-2. Their parents' and grandparents' full names (women's maiden names), years and places of birth and death,
-   and anything they know about great-grandparents.
-3. Whether they have a family tree somewhere already: a FamilySearch account (its Family Tree can seed leads),
-   an Ancestry tree (export it: Trees → Tree Settings → Export tree, which gives a GEDCOM file), a family Bible,
-   a relative's typed genealogy.
-
-Then:
-- Write the root, parents and grandparents into `people.csv`. The owner's parents and grandparents they knew
-  personally are `Confirmed` with source key `family` (add a `family` row to `sources.csv`: "Family knowledge").
-  Older generations start as `Lead` until records prove them.
-- Set `"root"` in `data/site.json` to the root's id, and a `"title"` such as "The Smith family".
-- If they have a GEDCOM file: put it in `inbox/` and run `python3 tools/import_gedcom.py inbox/file.ged --list`,
-  then `--root <id>` (or `--merge` if people.csv already has people). Every imported link comes in as a Lead
-  except the root's parents.
-- Run `python3 tools/check.py --fix`, then `python3 tools/tasks.py`, and start the research loop (section 3).
+Setting up from nothing, or `data/people.csv` is empty: follow SETUP.md. Its section 1 has the questions to ask
+the owner, section 3 the format of the first people, and section 4 how to run the first research batches
+with the owner's approval. If the owner has a GEDCOM file: put it in `inbox/` and run
+`python3 tools/import_gedcom.py inbox/FILE.ged --list`, then `--root ID` (or `--merge` if people.csv already
+has people). Every imported link comes in as a Lead except the root's parents.
 
 ## 12. Working the inbox
 
