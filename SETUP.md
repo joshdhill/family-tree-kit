@@ -7,11 +7,16 @@ answer questions about their family. Don't hand them steps you can do.
 Before you start, ask the owner (in one message):
 1. The password the family will use to open the site (anything memorable; they'll share it with relatives).
 2. Their full name.
-3. Their parents' and grandparents' full names (women's maiden names too), and whatever they know of birth
-   and death dates and places. Partial is fine: write what's known, leave the rest blank, and for anyone who
-   has died say so even without a date.
+3. For each parent and grandparent: full name (women's maiden names too), the name they went by if different
+   ("Tommy", "Doug"), whether they are **living or have died**, and whatever they know of birth and death dates
+   and places. Partial is fine: write what's known and leave the rest blank.
 4. Whether they already have a tree anywhere: FamilySearch, Ancestry (a GEDCOM export), a family Bible or a
    relative's write-up.
+
+Use the repo names `family-tree` (private) and `family-site` (public) unless the owner asks otherwise or a name
+is taken. **If you use other names**, the site's address is `https://OWNER.github.io/SITE-REPO-NAME/`, and the
+`SITE_REPO` variable is required (path B step 3; path A's `--site` option sets it). Nothing else needs changing:
+the kit's own files keep saying `family-tree` and `family-site`, and that's fine.
 
 Then follow **path A** if you can run commands in a terminal, or **path B** if you work in a web browser.
 
@@ -47,52 +52,69 @@ Then follow **path A** if you can run commands in a terminal, or **path B** if y
 ## Path B: an agent in a web browser (Muse, Claude in Chrome, ChatGPT agent ...)
 
 The owner signs you in to github.com first (signed out, GitHub hides the "Use this template" button). After
-that everything is clicks and typing; you never need to copy a secret out of GitHub. You type only two things:
-the password, and one line of text that you read from a file (step 5).
+that everything is clicks and typing; you never copy a secret out of GitHub. You type only two things: the
+password, and one line of text that you read from a file (step 5). Use a wide browser window: in a narrow one
+GitHub hides **Settings** under **…** / "More items" and "Add file" under **…**.
+
+GitHub runs the "Publish the family tree" action on every change to the tree repo, including the moment you
+create it. Runs during setup may be green (nothing to publish yet) or red (not connected yet); both are
+expected until step 7. A run's status can lag; reload the page.
 
 1. **Their tree repo.** Open https://github.com/joshdhill/family-tree-kit → green **Use this template** →
-   **Create a new repository**. Owner: the owner's account. Name: `family-tree`. **Private**.
-   **Create repository**.
-2. **The site repo.** Top-right **+** → **New repository**. Name: `family-site`. **Public**. Tick
-   **Add a README file**. **Create repository**. Then in `family-site`: **Settings** → **Pages** → Source
-   **Deploy from a branch** → Branch **main**, folder **/ (root)** → **Save**.
-3. **The password.** In `family-tree`: **Settings** → **Secrets and variables** → **Actions** →
-   **New repository secret**: name `SITE_PASSWORD`, value the password → **Add secret**. If you named the site
-   repo anything other than `family-site`, open the **Variables** tab → **New repository variable**:
-   `SITE_REPO` = `owner/site-repo-name`.
+   **Create a new repository**. Owner: the owner's account. Repository name: `family-tree`. Open the
+   visibility dropdown (it starts on **Public**) and choose **Private**; this repo holds the family's data.
+   Leave "Include all branches" off and anything else at its default. **Create repository**.
+2. **The site repo.** Top-right **+** → **New repository**. Name: `family-site`. Visibility **Public**. Turn
+   **on** the **Add a README** switch (without it the repo has no `main` branch and Pages can't be turned on).
+   **Create repository**. Then in `family-site`: **Settings** → **Pages** → Source **Deploy from a branch** →
+   Branch **main**, folder **/ (root)** → **Save**.
+   If you created it without a README: on the empty repo's page click "creating a new file", name it
+   `README.md`, type one line, commit, then do the Pages step.
+3. **The password and the site repo's name.** In `family-tree`: **Settings** → in the left sidebar,
+   **Secrets and variables** (under "Security") → **Actions**. On the **Secrets** tab (repository secrets, not
+   environment, Dependabot or Codespaces): **New repository secret**, name `SITE_PASSWORD`, value the password →
+   **Add secret**. Then the **Variables** tab → **New repository variable**: name `SITE_REPO`, value
+   `OWNER/family-site` (the owner's GitHub name and the site repo's name) → **Add variable**.
 4. **Make the publish key.** In `family-tree`: **Actions** tab → **Publish the family tree** (left) →
-   **Run workflow** → **Run workflow**. Wait for the green check (about a minute; reload the page). The run
-   creates a file `PUBLISH-KEY.txt` in the repo.
-5. **Connect the two repos.** Open `PUBLISH-KEY.txt` in `family-tree` and click **Raw**, so the page shows only
-   the key: one line starting `ssh-ed25519`. Read it from the page text (not from a screenshot) so every
-   character is exact. Then in `family-site`: **Settings** → **Deploy keys** → **Add deploy key**. Title
-   `family tree publisher`; Key: type the whole line; tick **Allow write access** → **Add key**. (This key is
-   public and safe to show; it never expires.)
+   **Run workflow** → **Run workflow** (a button, then a confirm button). This is the same action that
+   publishes the site; on its first run after the password is set, it also makes the key. Wait for the green
+   check (about a minute; reload). The repo's front page then shows a new file, `PUBLISH-KEY.txt`.
+5. **Connect the two repos.** Open `PUBLISH-KEY.txt` and click **Raw** (on narrow windows, under **…**). The
+   page shows only the key: one line starting `ssh-ed25519 ` and ending `family-tree-publisher`. Read it from
+   the page text, not a screenshot. Then in `family-site`: **Settings** → **Deploy keys** → **Add deploy key**.
+   Title `family tree publisher`; Key: the whole line; tick **Allow write access** → **Add key**. If GitHub
+   says "Key is invalid", a character is off: read the raw page again. (This key is public and safe to show;
+   it never expires.)
 6. **Start the tree.** In `family-tree` open the `inbox` folder → **Add file** → **Create new file** → name it
-   `people.csv` → type the rows below → **Commit changes**. Use this header and one row per person, **the
-   owner first** (the first person becomes the center of the tree and the site is titled after their
-   surname):
+   `people.csv` → type the rows → **Commit changes**. Use this header (other columns from `DATA.md` are
+   optional; leave them out) and one row per person, **the owner first** (the first person becomes the
+   center of the tree, and the site is titled after their surname):
    ```
-   id,name,sex,father,mother,status,living,born_date,born_place,died_date,died_place,sources
-   ,Sam Ashford,m,David Ashford,Karen Bell Ashford,Confirmed,yes,,,,,family
-   ,David Ashford,m,Robert Lee Ashford,Ruth Miller Ashford,Confirmed,yes,1960,"Dayton, Ohio",,,family
-   ,Robert Lee Ashford,m,,,Confirmed,no,3 Mar 1931,"Dayton, Montgomery Co., Ohio",2009,"Dayton, Montgomery Co., Ohio",family
+   id,name,short,sex,father,mother,status,living,born_date,born_place,died_date,died_place,sources
+   ,Sam Ashford,,m,David Ashford,Karen Bell Ashford,Confirmed,yes,,,,,family
+   ,David Ashford,Dave Ashford,m,Robert Lee Ashford Sr.,Ruth Miller Ashford,Confirmed,yes,1960,"Dayton, Ohio",,,family
+   ,Robert Lee Ashford Sr.,,m,,,Confirmed,no,3 Mar 1931,"Dayton, Montgomery Co., Ohio",2009,"Dayton, Montgomery Co., Ohio",family
    ```
-   - Leave `id` blank. In `father` and `mother` write the parent's full name exactly as in their own row.
-   - Women: given names, maiden surname, married surname (`Ruth Miller Ashford`).
-   - Write everything the owner told you, for everyone. The site hides living people's dates and places
-     itself. `living`: `yes`, `no` (died, even if the date is unknown) or blank if unsure.
-   - `status`: `Confirmed` for the owner's parents and grandparents they knew; `Lead` for anyone older.
+   - `id`: leave blank. `father`, `mother`: the parent's `name` exactly as written in the parent's own row.
+   - `name`: full legal name with any suffix (`Jr.`, `Sr.`), no nickname and no quotation marks. Spell out an
+     initial if the owner knows the name. Women: given names, maiden surname, married surname
+     (`Ruth Miller Ashford`). `short`: the name they went by (`Dave Ashford`), or blank.
+   - `sex`: `m` or `f` (from what the owner said; ask if unsure).
+   - `living`: `yes` or `no` for everyone (ask the owner if they didn't say). Blank means "work it out", and
+     anyone born less than 100 years ago with no death information is then treated as living.
+   - Write everything the owner told you, even for living people: the site hides living people's dates and
+     places by itself.
+   - `status`: `Confirmed` for the owner's parents and grandparents (family knowledge); `Lead` for anyone older.
      `sources`: `family` (already in `data/sources.csv`).
-   - Dates like `14 Feb 1850`, `1850` or `about 1850`. Places smallest to largest: `Goodrich, Polk Co., Texas`.
-     Put quotes around any cell with a comma.
-7. **Check it published.** **Actions** tab: the newest run should get a green check in two or three minutes.
-   (A red run from before step 5 is expected; ignore it.) Open `https://OWNER.github.io/family-site/` (the
-   owner's GitHub name in lower case), sign in with the password, and tap a few people.
-8. **Tell the owner** the address and start researching with `prompts/web-helper.md`. Put what you find in
-   `inbox/` the same way, one file per type (`people.csv`, `sources.csv`, `events.csv`, `military.csv`,
-   `pictures.csv`, `findings.csv`, `news.csv`). Images: **Add file** → **Upload files**. Each commit publishes
-   itself. To rename the site, edit `data/site.json` (pencil icon) and set `"title"`.
+   - Dates like `14 Feb 1850`, `1850` or `about 1850`. Places smallest to largest, as much as is known:
+     `Xenia, Greene Co., Ohio`, or just `Ohio`. Put quotes around any cell with a comma in it.
+7. **Check it published.** **Actions** tab: wait for the newest run's green check. Then open
+   `https://OWNER.github.io/family-site/` (the owner's GitHub name in lower case). GitHub Pages takes a minute
+   or two after the run: if you see the site repo's README or a 404, wait and reload. Sign in with the
+   password and tap a few people. (The browser remembers the password afterwards.)
+8. **Tell the owner** the address, and start researching with `prompts/web-helper.md` (it explains the task
+   list, the file formats and the order to upload). To rename the site, edit `data/site.json` (pencil icon)
+   and set `"title"`.
 
 ## Afterwards
 

@@ -10,4 +10,6 @@ are taken in automatically and moved to `inbox/done/`:
 - **Images** (jpg, png, webp): moved to `data/pictures/`. List each in a pictures CSV in the same upload so it
   shows on a card.
 
-Anything else (a PDF, a photo of a document, notes) stays here until your agent reads it.
+- **Notes** (`.md` or `.txt`): kept in `research/notes/`.
+
+Anything else (a PDF, a photo of a document) stays here until your agent reads it.

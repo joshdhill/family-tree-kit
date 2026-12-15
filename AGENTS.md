@@ -364,10 +364,10 @@ Then:
 ## 12. Working the inbox
 
 People and helpers can drop files into `inbox/` (through github.com: Add file → Upload files). The publish
-action merges CSV rows and GEDCOM files and moves pictures by itself (`tools/inbox.py`; see that file for the
+action merges CSV rows and GEDCOM files, moves pictures and notes, and turns full citations in a `sources` cell into `sources.csv` rows by itself (`tools/inbox.py`; see that file for the
 rules). What it can't handle stays in `inbox/` for you:
 
-- A PDF, a photo of a document, a transcription, notes: read it, work out what it proves (section 4), apply it
+- Notes (`.md`, `.txt`) go to `research/notes/` by themselves; read new ones. A PDF or a photo of a document: read it, work out what it proves (section 4), apply it
   to the data files, log it in `research/findings.csv`, and move the file to `inbox/done/` (or to
   `data/pictures/` with a `pictures.csv` row if it's a record image for a card).
 - A CSV it couldn't recognize: fix its header to match `DATA.md` and run `python3 tools/inbox.py`.

@@ -57,6 +57,8 @@ def merge(kind, rows, log):
     key = KEYS.get(kind)
     if kind == "people":
         rows = resolve_people(have, rows, log)
+    if kind in ("people", "relatives"):
+        rows = source_keys(rows, log)
     if not key:
         seen = {tuple(sorted(r.items())) for r in have}
         new = [r for r in rows if tuple(sorted(r.items())) not in seen]
@@ -76,6 +78,35 @@ def merge(kind, rows, log):
 
 def norm(kind, v):
     return D.place_name(v).lower() if kind == "places" else v.strip()
+
+
+def source_keys(rows, log):
+    """A helper may write a full citation in `sources` instead of a key from sources.csv. Turn each one into a
+    sources.csv row with a key, so the upload works either way."""
+    src = D.read("sources")
+    keys = {r["key"] for r in src if r.get("key")}
+    by_title = {r.get("title", "").strip().lower(): r["key"] for r in src if r.get("key")}
+    made = 0
+    for r in rows:
+        if not r.get("sources"): continue
+        out = []
+        # citations may themselves contain semicolons; a part is a key only if it already exists or looks like one
+        for part in D.split(r["sources"]):
+            if part in keys or re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,40}", part) and part not in by_title:
+                out.append(part); continue
+            k = by_title.get(part.lower())
+            if not k:
+                url = (re.search(r"https?://\S+", part) or [None])[0] or ""
+                base = "src" + re.sub(r"[^A-Za-z0-9]", "", D.unicodedata.normalize("NFKD", part).encode("ascii", "ignore").decode().title())[:18]
+                k, n = base, 2
+                while k in keys: k = f"{base}{n}"; n += 1
+                src.append({"key": k, "title": re.sub(r"\s*https?://\S+", "", part).strip(" ,;") or part, "url": url.rstrip(".,;)")})
+                keys.add(k); by_title[part.lower()] = k; made += 1
+            out.append(k)
+        r["sources"] = "; ".join(dict.fromkeys(out))
+    if made:
+        D.write("sources", src); log.append(f"{made} citations turned into sources.csv rows")
+    return rows
 
 
 def resolve_people(have, rows, log):
@@ -136,6 +167,9 @@ def main():
             if os.path.exists(dst) and open(dst, "rb").read() != open(p, "rb").read():
                 print(f"inbox: data/pictures/{f} already exists with different content; rename the new one"); left.append(f); continue
             shutil.copy2(p, dst); log.append("moved to data/pictures/")
+        elif re.search(r"\.(md|txt)$", f, re.I):   # research notes: kept with the research log
+            nd = os.path.join(D.ROOT, "research", "notes"); os.makedirs(nd, exist_ok=True)
+            shutil.copy2(p, os.path.join(nd, f"{stamp} {f}")); log.append("moved to research/notes/")
         else:
             left.append(f); continue
         shutil.move(p, os.path.join(DONE, f"{stamp} {f}"))
