@@ -27,8 +27,13 @@ All of it is built from `data/`. You never edit the site code to change what the
 
 ## 2. Ground rules
 
-- **Only the data files change.** Edit `data/*.csv`, `data/site.json`, `data/pictures/`, `research/findings.csv`.
-  Never edit `site/`, `tools/` or `.github/` unless the owner asks you to change how the site works.
+- **Research changes data; problems get solved.** Research goes in the data files (`data/*.csv`,
+  `data/site.json`, `data/pictures/`, `research/`). When something in the kit itself is broken or missing (a
+  tool errors, the site shows something wrong, an instruction here doesn't match what you find), fix it: change
+  `tools/`, `site/` or these instructions as needed, check the result (`python3 tools/check.py`,
+  `python3 tools/build.py --preview` and a look at the page), and say what you changed in the commit message
+  and in one line to the owner. Ask the owner first only for changes they'd notice on the site or that touch
+  the publishing setup (`.github/`, keys, secrets).
 - **Run `python3 tools/check.py` before every commit.** Fix every line marked ERROR. The publish step runs the
   same check and stops if there are errors.
 - **Never invent anything.** No made-up dates, places, people, sources or URLs. If you didn't see it in a
@@ -364,7 +369,16 @@ rules). What it can't handle stays in `inbox/` for you:
 
 `python3 tools/check.py` warns when the inbox has files waiting. Clear it at the start of a session.
 
-## 13. Helpers that can't use git
+## 13. Several agents on one tree
+
+Agents coordinate through the repo: `research/tasks.csv` (claim a task before working it), `research/findings.csv`
+(what each one found), and `inbox/` (what helpers drop off). If some of the owner's helpers can't reach GitHub
+but can use Google Drive, suggest a shared Drive folder as a drop box: helpers save their CSV files, record
+images and notes there, and an agent with repo access moves them into `inbox/` at the start of each session
+(and moves the originals into a "Done" subfolder so nothing is taken twice). The repo stays the one record of
+the tree.
+
+## 13b. Helpers that can't use git
 
 Some agents can only browse and write text or spreadsheets (an agent in a browser, a chat assistant). They can
 still help:

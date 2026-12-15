@@ -61,6 +61,13 @@ Your agent can do any of these. Ask in your own words; the examples are only sta
 **Checking up**
 - "What's new on the site?" / "How many ancestors are proven so far?" / "What would help most next?"
 
+## More than one agent?
+
+You can use several (say Claude for editing and Muse for FamilySearch). Connect each to your `family-tree`
+repo if it can use GitHub. If one can't, make a shared Google Drive folder for it to save its finds in, and ask
+the agent that edits the repo to pick them up each session. When something breaks or a step doesn't match
+what an agent sees, it's expected to work it out and fix the kit in your repo, and tell you what it changed.
+
 ## What you need to know
 
 - **Your data stays private.** It lives in your private `family-tree` repository. The public `family-site`
