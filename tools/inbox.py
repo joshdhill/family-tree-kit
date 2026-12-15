@@ -117,6 +117,7 @@ def resolve_people(have, rows, log):
     for r in rows:
         if not r.get("id"):
             w = re.sub(r"[^A-Za-z ]", "", D.unicodedata.normalize("NFKD", r.get("name", "")).encode("ascii", "ignore").decode()).split()
+            w = [x for x in w if x.lower() not in ("jr", "sr", "ii", "iii", "iv", "dr", "rev", "mr", "mrs")]   # suffixes and titles are not surnames
             base = (w[0].lower() + "".join(x.title() for x in w[1:][-1:]) if w else "person") + str(D.year_of(r.get("born_date")) or "")
             i, n = base, 2
             while i in used: i = f"{base}_{n}"; n += 1
@@ -172,7 +173,9 @@ def main():
             shutil.copy2(p, os.path.join(nd, f"{stamp} {f}")); log.append("moved to research/notes/")
         else:
             left.append(f); continue
-        shutil.move(p, os.path.join(DONE, f"{stamp} {f}"))
+        dst, n = os.path.join(DONE, f"{stamp} {f}"), 2
+        while os.path.exists(dst): dst = os.path.join(DONE, f"{stamp} {n} {f}"); n += 1   # keep every upload
+        shutil.move(p, dst)
         took.append(f); print(f"inbox: {f}: " + "; ".join(log))
     if left: print("inbox: left for an agent to read: " + ", ".join(left))
     st = D.site()

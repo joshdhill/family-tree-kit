@@ -88,6 +88,7 @@ def event(n, tag):
 
 def make_id(name, year, used):
     w = re.sub(r"[^A-Za-z ]", "", D.unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()).split()
+    w = [x for x in w if x.lower() not in ("jr", "sr", "ii", "iii", "iv", "dr", "rev", "mr", "mrs")]   # suffixes and titles are not surnames
     base = (w[0].lower() + "".join(x.title() for x in w[-1:]) if w else "person") + (str(year) if year else "")
     i, n = base, 2
     while i in used: i = f"{base}_{n}"; n += 1
