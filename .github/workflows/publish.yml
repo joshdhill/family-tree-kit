@@ -1,0 +1,63 @@
+# Builds the encrypted site and publishes it to your public site repo, every time something is pushed to main.
+# Setup (once): README.md, steps 2 and 3. You never need to edit this file.
+name: Publish the family tree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the two tools the build needs
+        run: pip install --quiet cryptography pillow
+
+      - name: Take in files dropped into inbox/
+        run: python3 tools/inbox.py
+
+      - name: Find map positions for new places, and refresh the task list
+        run: |
+          python3 tools/check.py --fix > /dev/null || true
+          python3 tools/tasks.py --quiet
+
+      - name: Save what the inbox and the checks changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "family-tree-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A data inbox research
+            git commit -q -m "Took in the inbox, map positions and the task list"
+            git pull -q --rebase && git push -q
+          fi
+
+      - name: Check the data (fix anything marked ERROR, then push again)
+        run: python3 tools/check.py
+
+      - name: Build the site
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          if [ -z "$(sed -n '2p' data/people.csv 2>/dev/null)" ]; then echo "data/people.csv is empty: nothing to publish yet."; exit 0; fi
+          if [ -z "$SITE_PASSWORD" ]; then echo "::error::The SITE_PASSWORD secret is not set. See README.md, step 3."; exit 1; fi
+          python3 tools/build.py
+
+      - name: Publish to the site repo
+        env:
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+          SITE_REPO: ${{ vars.SITE_REPO || format('{0}/family-site', github.repository_owner) }}
+        run: bash tools/publish.sh

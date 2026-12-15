@@ -1,0 +1,38 @@
+id,name,short,sex,father,mother,status,born_date,born_place,died_date,died_place,buried,married,living,line,tags,story,still_to_find,sources,quote,quote_by,adopted,birth_father,birth_mother
+sam,Sam Ashford,,m,davidA,karenB,Confirmed,1990,"Columbus, Franklin Co., Ohio",,,,,,,,,,family,,,,,
+davidA,David Ashford,,m,robertA,ruthM,Confirmed,1960,"Dayton, Montgomery Co., Ohio",,,,,,,,,,family,,,,,
+karenB,Karen Bell Ashford,,f,thomasB,annaK,Confirmed,1962,"Indianapolis, Marion Co., Indiana",,,,,,,,,,family,,,,,
+robertA,Robert Lee Ashford,,m,walterA,edithC,Confirmed,3 Mar 1931,"Dayton, Montgomery Co., Ohio",12 Jan 2009,"Dayton, Montgomery Co., Ohio","Woodland Cemetery, Dayton, Ohio","Ruth Miller, 14 Jun 1957, Dayton, Ohio",,,vet,"Sam’s grandfather. A machinist at the Frigidaire plant in Dayton for thirty-one years, he served in the Army in Korea in 1951 and 1952.
+
+Solid (15 Dec 2026): His 1931 birth certificate names his parents, Walter Ashford and Edith Cole, and the family has always known them as his parents.",,family; bcRobert; cen1940A,,,,,
+ruthM,Ruth Miller Ashford,,f,henryM,mabelH,Confirmed,1934,"Springfield, Clark Co., Ohio",2018,"Dayton, Montgomery Co., Ohio",,"Robert Lee Ashford, 1957",,,,"Sam’s grandmother, a school librarian for thirty years.",,family; obitRuth,,,,,
+thomasB,Thomas Bell,,m,georgeB,loisP,Confirmed,1925,"Terre Haute, Vigo Co., Indiana",2001,"Indianapolis, Marion Co., Indiana",,,,,vet,Sam’s grandfather. He landed in Normandy with the 4th Infantry Division in June 1944.,,family; dischargeTB,,,,,
+annaK,Anna Klein Bell,,f,friedrichK,martaH,Confirmed,1926,"Indianapolis, Marion Co., Indiana",2015,"Indianapolis, Marion Co., Indiana",,,,,,"Sam’s grandmother, the daughter of German immigrants.",,family; obitAnna,,,,,
+walterA,Walter James Ashford,,m,jamesA,sarahW,Solid,10 Aug 1896,"Xenia, Greene Co., Ohio",1968,"Dayton, Montgomery Co., Ohio",,"Edith Cole, 1922, Dayton, Ohio",,,vet,"Robert’s father. He served in France in 1918 with the 37th Division and came home to work on the railroad.
+
+Solid (15 Dec 2026): The 1900 census lists him at 3 in the household of James and Sarah Ashford at Xenia, and his 1917 draft card gives the same birth date and town.","His Ohio service card, which would name his unit.",cen1900A; draftWA,,,,,
+edithC,Edith Cole Ashford,,f,,,Lead,about 1900,Ohio,,,,,,,,,,tree1,,,,,
+henryM,Henry Miller,,m,,,Not yet proven,1905,"Springfield, Clark Co., Ohio",1979,,,,,,,"Ruth’s father, a printer in Springfield.
+
+The 1940 census has a Henry Miller, printer, with a daughter Ruth of the right age, but Springfield had three Henry Millers; a record naming Ruth’s parents would settle it.",,cen1940M,,,,,
+mabelH,Mabel Hart Miller,,f,,,Lead,about 1908,,,,,,,,,,,tree1,,,,,
+georgeB,George Bell,,m,,,Solid,1898,"Vigo Co., Indiana",1960,"Terre Haute, Vigo Co., Indiana",,,,,,"Thomas’s father, a coal miner in Vigo County.
+
+Solid (14 Dec 2026): Thomas’s 1946 marriage record names his father as George Bell of Terre Haute.",,marTB,,,,,
+loisP,Lois Pryor Bell,,f,,,Solid,1902,"Vigo Co., Indiana",1971,,,,,,,"Thomas’s mother.
+
+Solid (14 Dec 2026): The same 1946 marriage record names his mother, Lois Pryor.",,marTB,,,,,
+friedrichK,Friedrich Klein,,m,,,Solid,1895,"Fürth, Bavaria, Germany",1970,"Indianapolis, Marion Co., Indiana",,,,,"imm: Bavaria to Indianapolis, 1923","Anna’s father. A baker from Fürth, he crossed to America in 1923 and opened a bakery on the south side of Indianapolis.
+
+Solid (13 Dec 2026): Anna’s birth certificate names Friedrich Klein, baker, born in Germany, as her father.",,bcAnna; passFK,,,,,
+martaH,Marta Holz Klein,,f,,,Solid,1899,"Nuremberg, Bavaria, Germany",1975,"Indianapolis, Marion Co., Indiana",,,,,"imm: Bavaria to Indianapolis, 1924","Anna’s mother. She followed Friedrich across in 1924.
+
+Solid (13 Dec 2026): Anna’s birth certificate names Marta Holz as her mother.",,bcAnna,,,,,
+jamesA,James Ashford,,m,johnA,maryT,Not yet proven,1866,"Xenia, Greene Co., Ohio",1930,"Xenia, Greene Co., Ohio",,,,,,"Walter’s father, a harness maker in Xenia.
+
+Not yet proven as John Ashford’s son: the 1870 census has a James, 4, in John’s household, but no record yet names John as his father.",A death certificate or obituary naming his parents.,cen1900A; cen1870A,,,,,
+sarahW,Sarah Webb Ashford,,f,,,Lead,about 1870,,,,,,,,,,,tree1,,,,,
+johnA,John Ashford,,m,nathanA2,,Lead,about 1838,"Greene Co., Ohio",1901,"Xenia, Greene Co., Ohio",,,,,vet,He enlisted in Company C of the 7th Ohio Infantry in 1861 and was wounded at Cedar Mountain in August 1862.,,cen1870A; svcJA,,,,,
+maryT,Mary Tate Ashford,,f,,,Lead,,,,,,,,,,,,tree1,,,,,
+nathanA2,Nathan Ashford,,m,nathanA1,,Lead,about 1800,Pennsylvania,1860,"Greene Co., Ohio",,,,,,,,tree1,,,,,
+nathanA1,Nathan Ashford Sr.,,m,,,Lead,about 1758,"Lancaster Co., Pennsylvania",1832,"Greene Co., Ohio",,,,,vet,Online trees say he served in the Pennsylvania militia in the Revolution and moved to Ohio about 1810.,,tree1; pensionNA,,,,,

@@ -1,0 +1,30 @@
+{
+  "note": "The wars the site knows. Use these keys in data/military.csv (the war column) and for war pictures. To add a war, add a row here with a new key; the map plays it, the Military tab lists it. Map shading exists for kgw, rev, txrev, cw and ww1.",
+  "wars": [
+    {"key": "kpw", "name": "King Philip’s War", "years": "1675–1676", "about": "New England colonists fought a coalition of Native nations led by the Wampanoag sachem Metacom, called King Philip; it was one of the deadliest wars in colonial America."},
+    {"key": "kgw", "name": "King George’s War", "years": "1744–1748", "about": "Britain and France fought for empire in Europe and North America; in 1745 New England troops besieged and took the French fortress of Louisbourg on Cape Breton Island."},
+    {"key": "fiw", "name": "French and Indian War", "years": "1754–1763", "about": "Britain and France, each with Native allies, fought for control of North America; France gave up Canada and the lands east of the Mississippi in 1763."},
+    {"key": "rev", "name": "American Revolution", "years": "1775–1783", "about": "The thirteen colonies fought to break from Britain, from the first shots at Lexington and Concord in 1775 to the peace that recognized American independence in 1783."},
+    {"key": "w1812", "name": "War of 1812", "years": "1812–1815", "about": "The United States fought Britain over trade, sailors seized at sea and the western frontier."},
+    {"key": "txrev", "name": "Texas Revolution", "years": "1835–1836", "about": "Texians and Tejanos rose against Mexico’s central government and won Texas its independence at San Jacinto in April 1836."},
+    {"key": "mex", "name": "Mexican War", "years": "1846–1848", "about": "The United States and Mexico fought over Texas’s border; Mexico gave up the Southwest, including California, in 1848."},
+    {"key": "cw", "name": "Civil War", "years": "1861–1865", "about": "Eleven Southern states broke away over slavery and formed the Confederacy; four years of war ended in 1865 with the Union restored and slavery abolished."},
+    {"key": "spam", "name": "Spanish–American War", "years": "1898", "about": "The United States fought Spain in Cuba and the Philippines in 1898 and took Puerto Rico, Guam and the Philippines."},
+    {"key": "ww1", "name": "World War I", "years": "1917–1918", "about": "The United States joined Britain and France against Germany in April 1917, and American troops fought in France until the Armistice of 11 November 1918."},
+    {"key": "ww2", "name": "World War II", "years": "1941–1945", "about": "After the attack on Pearl Harbor in December 1941, the United States fought Germany, Italy and Japan until their surrender in 1945."},
+    {"key": "korea", "name": "Korean War", "years": "1950–1953", "about": "North Korea invaded the South in June 1950; United Nations forces led by the United States fought North Korea and China until the armistice of July 1953."},
+    {"key": "cold", "name": "Cold War", "years": "1947–1991", "about": "The long standoff between the United States and the Soviet Union, with Americans serving around the world, lasted from the late 1940s until the Soviet Union broke up in 1991."},
+    {"key": "vietnam", "name": "Vietnam War", "years": "1964–1973", "about": "The United States fought in South Vietnam against the North and the Viet Cong; American combat troops left in 1973 and Saigon fell in 1975."},
+    {"key": "gulf", "name": "Gulf War", "years": "1990–1991", "about": "A coalition led by the United States drove Iraq’s army out of Kuwait in early 1991."}
+  ],
+  "cards": {
+    "kgw": {"file": "war-kgw.webp", "cap": "Peter Monamy, the capture of Louisbourg, 1745. Public domain."},
+    "rev": {"file": "war-rev.webp", "cap": "James Peale, The Battle of Princeton, about 1782. Public domain."},
+    "w1812": {"file": "war-w1812.webp", "cap": "Jean Hyacinthe de Laclotte, The Battle of New Orleans, 1815, painted by a Louisiana militiaman who fought there. New Orleans Museum of Art. Public domain."},
+    "txrev": {"file": "war-txrev.webp", "cap": "Henry Arthur McArdle, The Battle of San Jacinto. Public domain."},
+    "cw": {"file": "war-cw.webp", "cap": "The Army of the Potomac in camp at Cumberland Landing, Virginia, May 1862. Library of Congress."},
+    "ww1": {"file": "war-ww1.webp", "cap": "A 155 mm G.P.F. gun of the 146th Field Artillery at Torcy, France, 22 July 1918. U.S. Army Signal Corps photograph, National Archives."},
+    "ww2": {"file": "war-ww2.webp", "cap": "Supplies coming ashore at Normandy, June 1944. U.S. Coast Guard photograph, National Archives."},
+    "cold": {"file": "war-cold.webp", "cap": "The Berlin Airlift: C-54s at Tempelhof, about 1948–49. U.S. Air Force photograph."}
+  }
+}

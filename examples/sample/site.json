@@ -1,0 +1,9 @@
+{
+  "title": "The Ashford family",
+  "tagline": "{gens} generations, from the {century}s to today.",
+  "root": "sam",
+  "home": "Ohio",
+  "living": "names",
+  "war_cards": true,
+  "war_shading": true
+}
